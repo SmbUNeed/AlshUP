@@ -98,7 +98,6 @@ public partial class UPClothesContext : DbContext
         {
             entity.ToTable("Product");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.AllScales)
                 .IsRequired()
                 .HasMaxLength(255);
@@ -180,7 +179,6 @@ public partial class UPClothesContext : DbContext
         {
             entity.ToTable("UserOrder");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.DeliveryDate).HasColumnType("datetime");
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
 

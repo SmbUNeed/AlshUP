@@ -11,10 +11,18 @@
 
     <Page.Resources>
         <conv:DiscountConverter x:Key="DiscountConverter"/>
+        <conv:ISConverter x:Key="ISConverter"/>
     </Page.Resources>
 
     <Grid Background="{StaticResource PrimaryBackgroundBrush}">
-        <ListView x:Name="ProductsListView">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0" HorizontalAlignment="Right" Margin="5" Width="100" Content="Добавить товар" Click="Button_Click" x:Name="AddBtn"/>
+
+        <ListView Grid.Row="1" x:Name="ProductsListView">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border Background="{Binding Discount, Converter={StaticResource DiscountConverter}}" BorderBrush="Black" BorderThickness="1" Margin="5" Padding="10" Height="160">
@@ -26,7 +34,7 @@
                             </Grid.ColumnDefinitions>
 
                             <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="5">
-                                <Image Source="{Binding PhotoPath}" Stretch="UniformToFill"/>
+                                <Image Source="{Binding Photo, Converter={StaticResource ISConverter}}" Stretch="UniformToFill"/>
                             </Border>
 
                             <StackPanel Grid.Column="1" Margin="10,5,5,5">

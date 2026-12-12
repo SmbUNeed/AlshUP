@@ -5,9 +5,12 @@
     <SolidColorBrush x:Key="SecondaryBackgroundHoverBrush" Color="#00FA9A"/>
 
     <Style TargetType="Grid">
-        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+        <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}"/>
     </Style>
     <Style TargetType="Button">
         <Setter Property="Background" Value="{StaticResource SecondaryBackgroundHoverBrush}"/>
+    </Style>
+    <Style TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
     </Style>
 </ResourceDictionary>

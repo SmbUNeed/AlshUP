@@ -24,6 +24,16 @@ namespace AlshUP.Views
         {
             InitializeComponent();
             Init();
+            ProductsListView.SelectionChanged += (_, _) =>
+            {
+                if (Session.CurrentUser?.RoleId != 1) return;
+                if (ProductsListView.SelectedItem is not ProductItem pi) return;
+                var w = new ProductEditWindow(pi.Id);
+                w.ShowDialog();
+                ProductsListView.SelectedItem = null;
+                Init();
+            };
+            AddBtn.Visibility = Session.CurrentUser?.RoleId == 1 ? Visibility.Visible : Visibility.Hidden;
         }
 
         private void Init()
@@ -50,7 +60,7 @@ namespace AlshUP.Views
                 CategoryName = p.Category.Name,
                 Description = p.Description,
                 Discount = p.Discount,
-                PhotoPath = "/images/" + (string.IsNullOrWhiteSpace(p.Photo) ? "icon.png" : p.Photo),
+                Photo = p.Photo,
 
                 Quantity = p.ProductScaleStocks.Sum(ps => ps.Stock)
             };
@@ -78,8 +88,17 @@ namespace AlshUP.Views
             public string AllScales { get; set; } = "";
 
             public string Description { get; set; } = "";
-            public string PhotoPath { get; set; } = "/images/icon.png";
+            public string Photo { get; set; } = "/images/icon.png";
             public int Quantity { get; set; } = 0;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (Session.CurrentUser?.RoleId != 1) return;
+            var w = new ProductEditWindow(null);
+            w.ShowDialog();
+            ProductsListView.SelectedItem = null;
+            Init();
         }
     }
 }
