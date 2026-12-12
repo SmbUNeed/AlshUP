@@ -1,0 +1,24 @@
+﻿<Window x:Class="AlshUP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlshUP"
+        mc:Ignorable="d"
+        Icon="/Images/icon.png"
+        Title="Магазин одежды" 
+        WindowState="Maximized">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" HorizontalAlignment="Right" Margin="0 0 10 0">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="LoginBtn"/>
+                <TextBlock x:Name="UsernameTB"/>
+            </StackPanel>
+        </Border>
+        <Frame Grid.Row="1"  x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

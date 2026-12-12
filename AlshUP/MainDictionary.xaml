@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#7FFF00"/>
+    <SolidColorBrush x:Key="SecondaryBackgroundHoverBrush" Color="#00FA9A"/>
+
+    <Style TargetType="Grid">
+        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource SecondaryBackgroundHoverBrush}"/>
+    </Style>
+</ResourceDictionary>
